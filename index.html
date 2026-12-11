@@ -1,0 +1,1077 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>InstaDown — Download Instagram Videos Effortlessly</title>
+  <meta name="description" content="Save your favourite Instagram videos and Reels in just a few seconds. Simple, fast and free." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta property="og:title" content="InstaDown — Download Instagram Videos Effortlessly" />
+  <meta property="og:description" content="Save Instagram videos and Reels in seconds. Fast, clean, free." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%235b8cff'/><stop offset='1' stop-color='%238b5cf6'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><path d='M16 8v10M12 14l4 4 4-4M10 22h12' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07070a;
+      --text: #f5f5f7;
+      --text-2: rgba(235, 235, 245, 0.62);
+      --text-3: rgba(235, 235, 245, 0.38);
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-2: rgba(255, 255, 255, 0.09);
+      --glass-3: rgba(255, 255, 255, 0.12);
+      --stroke: rgba(255, 255, 255, 0.12);
+      --stroke-2: rgba(255, 255, 255, 0.18);
+      --accent: #5b8cff;
+      --accent-2: #8b5cf6;
+      --accent-3: #22d3ee;
+      --accent-4: #f472b6;
+      --success: #34d399;
+      --error: #f87171;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.55);
+      --radius: 24px;
+      --nav-h: 64px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font: "Roboto", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #eef1f7;
+      --text: #0f1220;
+      --text-2: rgba(15, 18, 32, 0.62);
+      --text-3: rgba(15, 18, 32, 0.4);
+      --glass: rgba(255, 255, 255, 0.55);
+      --glass-2: rgba(255, 255, 255, 0.72);
+      --glass-3: rgba(255, 255, 255, 0.85);
+      --stroke: rgba(255, 255, 255, 0.55);
+      --stroke-2: rgba(15, 18, 32, 0.08);
+      --accent: #3b6ef5;
+      --accent-2: #7c3aed;
+      --accent-3: #0891b2;
+      --success: #059669;
+      --error: #dc2626;
+      --shadow: 0 8px 30px rgba(15, 25, 60, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 25, 60, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
+    ul { list-style: none; }
+
+    .bg-scene {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg);
+    }
+    .bg-scene::before {
+      content: "";
+      position: absolute; width: 70vmax; height: 70vmax; top: -20%; left: -15%;
+      background: radial-gradient(circle, rgba(91, 140, 255, 0.32), transparent 60%);
+      filter: blur(40px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .bg-scene::after {
+      content: "";
+      position: absolute; width: 55vmax; height: 55vmax; bottom: -10%; right: -10%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.26), transparent 60%);
+      filter: blur(50px);
+      animation: drift 22s ease-in-out infinite alternate-reverse;
+    }
+    [data-theme="light"] .bg-scene::before { background: radial-gradient(circle, rgba(59, 110, 245, 0.22), transparent 60%); }
+    [data-theme="light"] .bg-scene::after { background: radial-gradient(circle, rgba(124, 58, 237, 0.16), transparent 60%); }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(4%, 6%) scale(1.08); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes gradientRotate {
+      0% { --angle: 0deg; }
+      100% { --angle: 360deg; }
+    }
+
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      box-shadow: var(--shadow);
+    }
+
+    .nav {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      width: min(920px, calc(100% - 28px)); height: var(--nav-h); z-index: 1000;
+      border-radius: 18px; display: flex; align-items: center;
+      transition: transform 0.45s var(--ease), opacity 0.35s var(--ease);
+    }
+    .nav.is-hidden {
+      transform: translateX(-50%) translateY(calc(-100% - 24px));
+      opacity: 0; pointer-events: none;
+    }
+    .nav-inner {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px 0 16px; gap: 12px; height: 100%;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 11px;
+      font-weight: 600; font-size: 1.08rem; letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent-4));
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(91, 140, 255, 0.4);
+      flex-shrink: 0;
+    }
+    .logo-mark svg { width: 18px; height: 18px; color: #fff; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500; color: var(--text-2);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--glass-2); border: 1px solid var(--stroke);
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .icon-btn:hover { background: var(--glass-3); transform: scale(1.05); border-color: var(--stroke-2); }
+    .icon-btn svg { width: 20px; height: 20px; stroke-width: 1.75; }
+    .menu-btn {
+      display: none !important;
+      flex-direction: column !important;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      pointer-events: none;
+      transition: transform 0.3s var(--ease), opacity 0.2s;
+      transform-origin: center;
+    }
+    .nav.menu-open .menu-btn span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav.menu-open .menu-btn span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .nav.menu-open .menu-btn span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    /* Mobile panel as absolute dropdown — no height jump on nav */
+    .mobile-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--glass-3);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), visibility 0.28s;
+      z-index: 1001;
+    }
+    .nav.menu-open .mobile-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .mobile-panel a {
+      padding: 13px 16px;
+      border-radius: 12px;
+      color: var(--text-2);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-panel a:hover {
+      background: var(--glass-2);
+      color: var(--text);
+    }
+
+    .hero { padding: calc(var(--nav-h) + 80px) 0 56px; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
+      color: var(--text); margin-bottom: 32px;
+    }
+    .hero-badge i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent));
+      box-shadow: 0 0 14px var(--accent-3);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.85); }
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4.1rem); font-weight: 700; letter-spacing: -0.04em;
+      line-height: 1.06; max-width: 800px; margin: 0 auto 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent-4), var(--accent));
+      background-size: 300% 300%;
+      animation: gradientShift 8s ease infinite;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.4vw, 1.22rem); color: var(--text-2);
+      max-width: 500px; margin: 0 auto 44px; line-height: 1.6;
+    }
+
+    .downloader {
+      max-width: 640px; margin: 0 auto; border-radius: 28px; padding: 24px;
+      text-align: left; position: relative; overflow: hidden;
+    }
+    .downloader::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: linear-gradient(135deg, rgba(91,140,255,0.45), rgba(255,255,255,0.08) 30%, rgba(139,92,246,0.35), rgba(34,211,238,0.3));
+      background-size: 250% 250%;
+      animation: gradientShift 10s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .input-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .input-wrap { flex: 1; min-width: 220px; position: relative; display: flex; align-items: center; }
+    .input-wrap > svg { position: absolute; left: 15px; color: var(--text-3); pointer-events: none; width: 20px; height: 20px; }
+    .url-input {
+      width: 100%; height: 56px; padding: 0 92px 0 46px; border-radius: 16px;
+      border: 1px solid var(--stroke); background: var(--glass-2); color: var(--text);
+      font-size: 0.95rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, padding 0.15s;
+    }
+    .url-input.has-clear { padding-right: 128px; }
+    .url-input::placeholder { color: var(--text-3); }
+    .url-input:focus {
+      border-color: rgba(91, 140, 255, 0.55);
+      box-shadow: 0 0 0 4px rgba(91, 140, 255, 0.15);
+      background: var(--glass-3);
+    }
+    .clear-btn {
+      position: absolute; right: 78px; width: 28px; height: 28px;
+      border-radius: 50%; display: none; place-items: center;
+      background: var(--glass-3); border: 1px solid var(--stroke);
+      color: var(--text-2); transition: background 0.15s, color 0.15s, transform 0.15s;
+    }
+    .clear-btn.show { display: grid; }
+    .clear-btn:hover { background: var(--stroke-2); color: var(--text); transform: scale(1.06); }
+    .clear-btn svg { width: 12px; height: 12px; }
+    .paste-btn {
+      position: absolute; right: 8px; height: 40px; padding: 0 15px; border-radius: 12px;
+      font-size: 0.84rem; font-weight: 600; background: var(--glass-3);
+      border: 1px solid var(--stroke); color: var(--text); transition: background 0.2s, transform 0.15s;
+    }
+    .paste-btn:hover { background: var(--stroke-2); transform: scale(1.03); }
+    .dl-btn {
+      height: 56px; min-width: 148px; padding: 0 26px; border-radius: 16px;
+      font-size: 1rem; font-weight: 600; color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+      background-size: 250% 250%;
+      animation: gradientShift 5s ease infinite;
+      box-shadow: 0 10px 28px rgba(91, 140, 255, 0.38);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .dl-btn:hover:not(:disabled) {
+      transform: translateY(-2px); box-shadow: 0 16px 36px rgba(91, 140, 255, 0.5);
+    }
+    .dl-btn:disabled { opacity: 0.7; cursor: not-allowed; animation: none; }
+    .btn-loader { display: none; }
+    .dl-btn.is-loading .btn-text { display: none; }
+    .dl-btn.is-loading .btn-loader { display: flex; }
+    .spinner { width: 20px; height: 20px; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .status {
+      margin-top: 0; padding: 0 14px; border-radius: 14px;
+      font-size: 0.875rem; font-weight: 500;
+      max-height: 0; opacity: 0; overflow: hidden;
+      border: 1px solid transparent;
+      transition: max-height 0.28s var(--ease), opacity 0.22s ease, padding 0.22s ease, margin 0.22s ease;
+      pointer-events: none;
+    }
+    .status.show {
+      max-height: 72px; opacity: 1; margin-top: 14px; padding: 12px 14px;
+      pointer-events: auto;
+    }
+    .status.error {
+      background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.25); color: var(--error);
+    }
+    .status.success {
+      background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.25); color: var(--success);
+    }
+    .status.info {
+      background: rgba(91, 140, 255, 0.12); border-color: rgba(91, 140, 255, 0.22); color: var(--accent);
+    }
+
+    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+    /* Simple download progress panel */
+    .dl-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 16px 14px;
+      border-radius: 16px;
+      background: var(--glass-2);
+      border: 1px solid var(--stroke);
+      animation: panelIn 0.3s var(--ease);
+    }
+    .dl-panel.show { display: block; }
+    .dl-panel.is-done {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.08);
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dl-panel-top {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+    }
+    .dl-panel-icon {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(91,140,255,0.25), rgba(139,92,246,0.2));
+      border: 1px solid var(--stroke); color: var(--accent);
+    }
+    .dl-panel.is-done .dl-panel-icon {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.3);
+      color: var(--success);
+    }
+    .dl-panel-icon svg { width: 20px; height: 20px; }
+    .dl-ico-spin { animation: spin 0.9s linear infinite; }
+    .dl-ico-check { display: none; }
+    .dl-panel.is-done .dl-ico-spin { display: none; }
+    .dl-panel.is-done .dl-ico-check { display: block; }
+    .dl-panel-text { flex: 1; min-width: 0; }
+    .dl-panel-title {
+      font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dl-panel-sub {
+      font-size: 0.8rem; color: var(--text-2); margin-top: 2px;
+    }
+    .dl-panel.is-done .dl-panel-sub { color: var(--success); }
+    .dl-panel-pct {
+      font-size: 0.95rem; font-weight: 700; color: var(--text);
+      font-variant-numeric: tabular-nums; min-width: 42px; text-align: right;
+    }
+    .dl-panel.is-done .dl-panel-pct { color: var(--success); }
+    .dl-panel-track {
+      height: 6px; border-radius: 99px; background: var(--glass-3); overflow: hidden;
+    }
+    .dl-panel-bar {
+      height: 100%; width: 0%; border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      background-size: 200% 100%;
+      animation: shimmer 1.5s linear infinite;
+      transition: width 0.4s var(--ease);
+    }
+    .dl-panel.is-done .dl-panel-bar {
+      width: 100% !important;
+      background: var(--success);
+      animation: none;
+    }
+
+    .section { padding: 80px 0; }
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head p {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      background-size: 200% auto;
+      animation: gradientShift 6s ease infinite;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 12px;
+    }
+    .section-head span { color: var(--text-2); font-size: 1.05rem; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature { border-radius: 22px; padding: 28px 24px; transition: transform 0.3s var(--ease), background 0.3s; }
+    .feature:hover { transform: translateY(-5px); background: var(--glass-2); }
+    .feature-icon {
+      width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(91,140,255,0.35), rgba(139,92,246,0.28), rgba(34,211,238,0.22));
+      background-size: 200% 200%;
+      animation: gradientShift 7s ease infinite;
+      border: 1px solid var(--stroke); color: #fff;
+    }
+    .feature-icon svg { width: 24px; height: 24px; stroke-width: 1.75; }
+    .feature h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .feature p { font-size: 0.94rem; color: var(--text-2); line-height: 1.6; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { border-radius: 22px; padding: 28px 24px; text-align: center; }
+    .step-num {
+      width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 16px;
+      display: grid; place-items: center; font-weight: 700; font-size: 1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(91, 140, 255, 0.35);
+    }
+    .step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .step p { font-size: 0.92rem; color: var(--text-2); line-height: 1.6; }
+
+    .faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { border-radius: 18px; overflow: hidden; }
+    .faq-q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 18px 20px; font-size: 0.98rem; font-weight: 600; text-align: left; color: var(--text);
+    }
+    .faq-q svg { flex-shrink: 0; color: var(--text-3); transition: transform 0.3s var(--ease); }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); color: var(--accent); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease); }
+    .faq-item.open .faq-a { max-height: 180px; }
+    .faq-a p { padding: 0 20px 18px; font-size: 0.92rem; color: var(--text-2); line-height: 1.6; }
+
+    .about-text {
+      max-width: 560px; margin: 0 auto; text-align: center;
+      color: var(--text-2); font-size: 1.05rem; line-height: 1.7;
+    }
+
+    .footer { padding: 48px 0 32px; border-top: 1px solid var(--stroke); margin-top: 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+    .footer-brand p { margin-top: 12px; color: var(--text-2); font-size: 0.92rem; }
+    .footer h4 { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; }
+    .footer ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer a { font-size: 0.92rem; color: var(--text-2); transition: color 0.2s; }
+    .footer a:hover { color: var(--text); }
+    .footer-bottom { padding-top: 24px; border-top: 1px solid var(--stroke); font-size: 0.8rem; color: var(--text-3); line-height: 1.6; }
+    .footer-bottom p + p { margin-top: 8px; }
+
+    @media (max-width: 860px) {
+      .features, .steps { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none !important; }
+      .menu-btn { display: flex !important; }
+    }
+    @media (max-width: 720px) {
+      .hero { padding: calc(var(--nav-h) + 48px) 0 36px; }
+      .input-row { flex-direction: column; }
+      .dl-btn { width: 100%; }
+      .section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-scene" aria-hidden="true"></div>
+
+  <header class="nav glass" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/>
+          </svg>
+        </span>
+        InstaDown
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">
+          <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#home">Home</a>
+      <a href="#how">How It Works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-badge glass"><i></i> Instagram Video Downloader</div>
+        <h1>Download Instagram Videos.<br><span>Effortlessly.</span></h1>
+        <p class="hero-sub">Save your favourite Instagram videos and Reels in just a few seconds. Simple, fast and free.</p>
+
+        <div class="downloader glass">
+          <div class="input-row">
+            <div class="input-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              <input id="urlInput" class="url-input" type="url" placeholder="Paste Instagram video or Reel URL..." autocomplete="off" spellcheck="false" aria-label="Instagram URL" />
+              <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear link" title="Clear">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+              <button type="button" class="paste-btn" id="pasteBtn">Paste</button>
+            </div>
+            <button type="button" class="dl-btn" id="downloadBtn">
+              <span class="btn-text">Download</span>
+              <span class="btn-loader"><svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70"/></svg></span>
+            </button>
+          </div>
+          <div class="status" id="statusMessage" role="status"></div>
+
+          <div class="dl-panel" id="dlPanel" hidden>
+            <div class="dl-panel-top">
+              <div class="dl-panel-icon" id="dlPanelIcon">
+                <svg class="dl-ico-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-dasharray="40 20"/></svg>
+                <svg class="dl-ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <div class="dl-panel-text">
+                <div class="dl-panel-title" id="dlPanelTitle">Starting download…</div>
+                <div class="dl-panel-sub" id="dlPanelSub">Please wait</div>
+              </div>
+              <strong class="dl-panel-pct" id="dlPanelPct">0%</strong>
+            </div>
+            <div class="dl-panel-track"><div class="dl-panel-bar" id="dlPanelBar"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p>Why InstaDown</p>
+          <h2>Designed for speed & clarity</h2>
+          <span>Everything you need. Nothing you don’t.</span>
+        </div>
+        <div class="features">
+          <article class="feature glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h3>Instant processing</h3>
+            <p>Paste a public link and get your video in seconds with a clean, focused flow.</p>
+          </article>
+          <article class="feature glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2.5"/>
+                <path d="M8 21h8M12 17v4"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </div>
+            <h3>Original quality</h3>
+            <p>We preserve the available quality from the source — no forced compression.</p>
+          </article>
+          <article class="feature glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>No account needed</h3>
+            <p>No sign-up, no tracking walls. Just open, paste, and download.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p>How it works</p>
+          <h2>Three simple steps</h2>
+          <span>From link to file in moments.</span>
+        </div>
+        <div class="steps">
+          <div class="step glass">
+            <div class="step-num">01</div>
+            <h3>Copy the link</h3>
+            <p>Open Instagram and copy a public video or Reel URL.</p>
+          </div>
+          <div class="step glass">
+            <div class="step-num">02</div>
+            <h3>Paste it here</h3>
+            <p>Drop the link into the glass input above.</p>
+          </div>
+          <div class="step glass">
+            <div class="step-num">03</div>
+            <h3>Download</h3>
+            <p>Tap Download and the video saves automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p>FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item glass">
+            <button class="faq-q" aria-expanded="false"><span>How do I download Instagram videos?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-a"><p>Copy a public Instagram video or Reel link, paste it above, and tap Download. The file starts saving automatically.</p></div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q" aria-expanded="false"><span>Can I download Reels?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-a"><p>Yes. Public Reels and regular video posts are supported.</p></div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q" aria-expanded="false"><span>Is registration required?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-a"><p>No. You can use InstaDown without creating an account.</p></div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q" aria-expanded="false"><span>Does it work on mobile?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-a"><p>Yes. The interface is built mobile-first for phones and tablets.</p></div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q" aria-expanded="false"><span>Why is my link not working?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-a"><p>Private, restricted, or deleted posts cannot be processed. Only public content works.</p></div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q" aria-expanded="false"><span>Is it free?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-a"><p>Yes. InstaDown is free to use for public Instagram videos and Reels.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head"><p>About</p><h2>Built for clarity</h2></div>
+        <p class="about-text">InstaDown helps you save publicly available Instagram videos and Reels for offline viewing. We process public content only and never store your personal data or media files.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/>
+              </svg>
+            </span>
+            InstaDown
+          </a>
+          <p>Download Instagram videos effortlessly.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#faq">Privacy</a></li>
+            <li><a href="#faq">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 InstaDown. All rights reserved.</p>
+        <p>Only download content you own or have permission to save. Respect creators’ copyrights and Instagram’s Terms of Use. InstaDown does not host media files.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    const html = document.documentElement;
+    const nav = document.getElementById('nav');
+    const urlInput = document.getElementById('urlInput');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    function syncClearBtn() {
+      const has = !!(urlInput && urlInput.value.trim());
+      if (clearBtn) clearBtn.classList.toggle('show', has);
+      if (urlInput) urlInput.classList.toggle('has-clear', has);
+    }
+    const statusMessage = document.getElementById('statusMessage');
+    const dlPanel = document.getElementById('dlPanel');
+    const dlPanelTitle = document.getElementById('dlPanelTitle');
+    const dlPanelSub = document.getElementById('dlPanelSub');
+    const dlPanelPct = document.getElementById('dlPanelPct');
+    const dlPanelBar = document.getElementById('dlPanelBar');
+    const IG_RE = /^(https?:\/\/)?(www\.)?(instagram\.com|instagr\.am)\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+/i;
+
+    const savedTheme = localStorage.getItem('instadown-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') html.setAttribute('data-theme', savedTheme);
+    else if (window.matchMedia('(prefers-color-scheme: light)').matches) html.setAttribute('data-theme', 'light');
+
+    function syncThemeIcons() {
+      const isLight = html.getAttribute('data-theme') === 'light';
+      const moon = document.getElementById('iconMoon');
+      const sun = document.getElementById('iconSun');
+      if (moon) moon.style.display = isLight ? 'none' : 'block';
+      if (sun) sun.style.display = isLight ? 'block' : 'none';
+    }
+    syncThemeIcons();
+
+    const themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) {
+      themeBtn.onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const next = (html.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('instadown-theme', next);
+        syncThemeIcons();
+      };
+    }
+
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > lastY && y > 80) nav.classList.add('is-hidden');
+      else nav.classList.remove('is-hidden');
+      lastY = y;
+    }, { passive: true });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobilePanel = document.getElementById('mobilePanel');
+    if (menuBtn && nav) {
+      menuBtn.onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const open = nav.classList.toggle('menu-open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+    }
+    function closeMenu() {
+      if (!nav) return;
+      nav.classList.remove('menu-open');
+      if (menuBtn) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+      }
+    }
+    if (mobilePanel) {
+      mobilePanel.querySelectorAll('a').forEach(function (a) {
+        a.onclick = function () { closeMenu(); };
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (!nav) return;
+      if (nav.classList.contains('menu-open') && !nav.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const open = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        if (!open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+      });
+    });
+
+    function normalizeUrl(url) {
+      let u = url.trim();
+      if (!u.startsWith('http')) u = 'https://' + u;
+      try { const p = new URL(u); return p.origin + p.pathname.replace(/\/$/, '') + '/'; }
+      catch { return u; }
+    }
+    function isValid(url) {
+      try { return IG_RE.test(new URL(url.startsWith('http') ? url : 'https://' + url).href); }
+      catch { return false; }
+    }
+    function showStatus(type, msg) {
+      if (!msg) { statusMessage.className = 'status'; statusMessage.textContent = ''; return; }
+      statusMessage.className = 'status show ' + type;
+      statusMessage.textContent = msg;
+    }
+    function setLoading(on) {
+      downloadBtn.disabled = !!on;
+      downloadBtn.classList.toggle('is-loading', !!on);
+    }
+
+    let busy = false;
+    let activeController = null;
+    let safetyTimer = null;
+    let jobId = 0;
+
+    function clearTimers() {
+      if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+    }
+    function abortActive() {
+      if (activeController) {
+        try { activeController.abort(); } catch (_) {}
+        activeController = null;
+      }
+    }
+
+    function openPanel() {
+      dlPanel.hidden = false;
+      dlPanel.classList.add('show');
+      dlPanel.classList.remove('is-done');
+      setPanel(0, 'Preparing…', 'Connecting');
+    }
+    function setPanel(pct, title, sub) {
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      if (title) dlPanelTitle.textContent = title;
+      if (sub) dlPanelSub.textContent = sub;
+      dlPanelPct.textContent = p + '%';
+      dlPanelBar.style.width = p + '%';
+    }
+    function showStartedPanel() {
+      // Honest: we started the browser download — browser owns the real progress
+      setPanel(100, 'Download started', 'Check your browser downloads');
+      dlPanel.classList.add('is-done');
+      showStatus('', '');
+    }
+    function hidePanel() {
+      dlPanel.classList.remove('show', 'is-done');
+      dlPanel.hidden = true;
+      setPanel(0, 'Preparing…', 'Connecting');
+    }
+    function resetUiForNewJob() {
+      clearTimers();
+      abortActive();
+      hidePanel();
+      showStatus('', '');
+      setLoading(false);
+      busy = false;
+    }
+
+    // Proxy 302s to CDN so large videos are not buffered on Vercel (that was breaking downloads)
+    function startBrowserDownload(fileUrl, filename) {
+      if (!fileUrl || typeof fileUrl !== 'string') return false;
+      const name = (filename || ('instagram-video-' + Date.now() + '.mp4')).replace(/[^\w.\-]+/g, '_');
+      const proxyUrl = '/api/file?url=' + encodeURIComponent(fileUrl) +
+        '&filename=' + encodeURIComponent(name) +
+        '&t=' + Date.now() +
+        '&r=' + Math.random().toString(36).slice(2);
+
+      // Hidden iframe follows 302 → CDN (works for repeated downloads)
+      const iframe = document.createElement('iframe');
+      iframe.style.cssText = 'position:fixed;width:0;height:0;border:0;left:-9999px;top:-9999px';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.src = proxyUrl;
+      document.body.appendChild(iframe);
+      setTimeout(function () {
+        try { document.body.removeChild(iframe); } catch (_) {}
+      }, 180000);
+
+      // Anchor backup (desktop)
+      const a = document.createElement('a');
+      a.href = proxyUrl;
+      a.setAttribute('download', name);
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      try { a.click(); } catch (_) {}
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (_) {}
+      }, 5000);
+
+      return true;
+    }
+
+    async function processDownload(url) {
+      // Cancel any previous job fully so every click is a fresh download
+      clearTimers();
+      abortActive();
+      const myJob = ++jobId;
+      busy = true;
+      showStatus('', '');
+      openPanel();
+      setLoading(true);
+      setPanel(10, 'Preparing…', 'Connecting');
+
+      safetyTimer = setTimeout(function () {
+        if (myJob !== jobId) return;
+        abortActive();
+        busy = false;
+        setLoading(false);
+        hidePanel();
+        showStatus('error', 'Request timed out. Please try again.');
+      }, 40000);
+
+      const controller = new AbortController();
+      activeController = controller;
+
+      try {
+        setPanel(30, 'Preparing…', 'Fetching video info');
+        const res = await fetch('/api/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: url }),
+          signal: controller.signal,
+          cache: 'no-store'
+        });
+
+        if (myJob !== jobId) return;
+
+        setPanel(65, 'Preparing…', 'Getting download link');
+        let data;
+        try { data = await res.json(); } catch (_) {
+          throw new Error('Invalid server response.');
+        }
+        if (!res.ok) {
+          throw new Error(data.message || data.error || 'Failed to process the link.');
+        }
+        if (!data.downloadUrl || typeof data.downloadUrl !== 'string') {
+          throw new Error('No downloadable video found for this link.');
+        }
+
+        // Quick HEAD/GET probe via proxy would be ideal; at minimum require a real URL
+        const fname = data.filename || ('instagram-video-' + Date.now() + '.mp4');
+        setPanel(90, 'Starting…', 'Sending to browser');
+        startBrowserDownload(data.downloadUrl, fname);
+
+        if (myJob !== jobId) return;
+        showStartedPanel();
+      } catch (err) {
+        if (myJob !== jobId) return;
+        if (err && err.name === 'AbortError') return;
+        hidePanel();
+        showStatus('error', err.message || 'Something went wrong.');
+      } finally {
+        if (myJob === jobId) {
+          if (activeController === controller) activeController = null;
+          clearTimers();
+          busy = false;
+          setLoading(false);
+        }
+      }
+    }
+
+    pasteBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      // Never focus input on Paste — that opens mobile keyboard and shrinks the UI
+      showStatus('', '');
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            urlInput.value = text.trim();
+            try { urlInput.blur(); } catch (_) {}
+            syncClearBtn();
+            return;
+          }
+        }
+      } catch (_) {}
+      showStatus('info', 'Tap the link field, then paste');
+    });
+
+    downloadBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (busy) resetUiForNewJob();
+      const raw = urlInput.value.trim();
+      if (!raw) {
+        showStatus('error', 'Please paste an Instagram video or Reel URL.');
+        return;
+      }
+      const url = normalizeUrl(raw);
+      if (!isValid(url)) {
+        showStatus('error', 'Invalid Instagram URL. Use a public post or Reel link.');
+        return;
+      }
+      processDownload(url);
+    });
+
+    urlInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        downloadBtn.click();
+      }
+    });
+    urlInput.addEventListener('input', function () {
+      showStatus('', '');
+      syncClearBtn();
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        urlInput.value = '';
+        showStatus('', '');
+        syncClearBtn();
+        // Don't focus — avoids mobile keyboard
+      });
+    }
+    syncClearBtn();
+  })();
+  </script>
+</body>
+</html>
