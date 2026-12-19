@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Lively – Ghar baithe live streaming samjho aur start karo. Simple steps, real examples, WhatsApp pe join." />
+  <title>Lively – Ghar Baithe Live Streaming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #faf8ff;
+      color: #0f172a;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(167,139,250,.2), transparent 50%),
+        radial-gradient(ellipse 55% 35% at 90% 5%, rgba(244,114,182,.12), transparent 45%);
+    }
+    a { text-decoration: none; color: inherit; }
+    :root {
+      --violet: #7c3aed; --pink: #ec4899; --navy: #0f172a;
+      --muted: #64748b; --white: #fff; --radius: 18px;
+    }
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(124,58,237,.08);
+      height: 64px; display: flex; align-items: center;
+    }
+    .header .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+    .logo span {
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav { display: none; gap: 22px; align-items: center; }
+    @media (min-width: 720px) { .nav { display: flex; } }
+    .nav a { font-size: 14px; font-weight: 500; color: #334155; }
+    .nav a:hover { color: var(--violet); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 600; font-size: 15px; border-radius: 999px; padding: 12px 24px;
+      border: none; cursor: pointer; transition: .25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #a855f7 50%, #ec4899);
+      color: #fff; box-shadow: 0 8px 24px rgba(124,58,237,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(124,58,237,.45); }
+    .btn-sm { padding: 9px 18px; font-size: 13.5px; }
+    .btn-ghost {
+      background: #fff; border: 1.5px solid #e2e8f0; color: var(--navy);
+    }
+    .btn-ghost:hover { border-color: var(--violet); color: var(--violet); }
+
+    /* Hero – compact */
+    .hero { padding: 40px 0 28px; text-align: center; }
+    @media (min-width: 720px) { .hero { padding: 56px 0 36px; } }
+    .label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--violet); background: linear-gradient(135deg,#ede9fe,#fce7f3);
+      padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(124,58,237,.12);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: Manrope, sans-serif; font-weight: 800;
+      font-size: clamp(1.85rem, 5vw, 2.75rem); line-height: 1.15;
+      letter-spacing: -.03em; margin-bottom: 12px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 480px; margin: 0 auto 22px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    /* Single main block */
+    .block { padding: 28px 0 40px; }
+    .block-card {
+      background: rgba(255,255,255,.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(124,58,237,.1);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 40px rgba(124,58,237,.08);
+    }
+    @media (min-width: 720px) { .block-card { padding: 36px 40px; } }
+
+    .block h2 {
+      font-family: Manrope, sans-serif; font-weight: 800;
+      font-size: 1.45rem; margin-bottom: 6px; text-align: center;
+    }
+    .block .sub { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+
+    /* Steps – compact row */
+    .steps {
+      display: grid; gap: 12px; margin-bottom: 24px;
+    }
+    @media (min-width: 640px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+    .step {
+      background: linear-gradient(160deg, #faf9fc, #f5f3ff);
+      border: 1px solid rgba(124,58,237,.08);
+      border-radius: 16px; padding: 18px 16px; text-align: center;
+    }
+    .step .num {
+      font-family: Manrope, sans-serif; font-weight: 800; font-size: 12px;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: .06em; margin-bottom: 6px;
+    }
+    .step h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Example links grid – instead of long sections */
+    .examples-title {
+      font-size: 13px; font-weight: 700; color: var(--violet);
+      text-transform: uppercase; letter-spacing: .06em;
+      text-align: center; margin: 8px 0 14px;
+    }
+    .examples {
+      display: grid; gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (min-width: 640px) { .examples { grid-template-columns: repeat(4, 1fr); } }
+
+    .ex-card {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid rgba(124,58,237,.1);
+      border-radius: 16px; padding: 14px 10px;
+      transition: .25s ease; text-align: center;
+    }
+    .ex-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(124,58,237,.14);
+      border-color: rgba(124,58,237,.22);
+    }
+    .ex-thumb {
+      width: 100%; aspect-ratio: 9/12; max-height: 140px;
+      border-radius: 12px; overflow: hidden; position: relative;
+      background: #0f172a;
+    }
+    .ex-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .ex-thumb .play {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(15,23,42,.25);
+    }
+    .ex-thumb .play span {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(124,58,237,.4);
+    }
+    .ex-card strong { font-size: 13px; font-weight: 700; }
+    .ex-card span { font-size: 11.5px; color: var(--muted); }
+
+    .concept-row {
+      display: grid; gap: 16px; margin-bottom: 22px; align-items: center;
+    }
+    @media (min-width: 720px) {
+      .concept-row { grid-template-columns: 1.1fr 0.9fr; gap: 28px; }
+    }
+    .concept-link {
+      display: block; border-radius: 16px; overflow: hidden;
+      position: relative; aspect-ratio: 16/9;
+      box-shadow: 0 12px 32px rgba(124,58,237,.15);
+      transition: .3s ease;
+    }
+    .concept-link:hover { transform: scale(1.02); }
+    .concept-link img { width: 100%; height: 100%; object-fit: cover; }
+    .concept-link .play {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(15,23,42,.3);
+    }
+    .concept-link .play span {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(124,58,237,.45);
+    }
+    .concept-text h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .concept-text p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .concept-text ul { list-style: none; }
+    .concept-text li {
+      font-size: 13.5px; padding: 5px 0; color: #334155;
+      border-bottom: 1px solid rgba(124,58,237,.06);
+    }
+    .concept-text li strong { color: var(--navy); }
+
+    .center-cta { text-align: center; margin-top: 22px; }
+
+    /* Final short CTA */
+    .final {
+      margin: 10px 0 40px;
+      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #ec4899 100%);
+      border-radius: 24px; padding: 32px 24px; text-align: center; color: #fff;
+      box-shadow: 0 16px 40px rgba(124,58,237,.3);
+    }
+    .final h2 { font-family: Manrope, sans-serif; font-weight: 800; font-size: 1.4rem; margin-bottom: 8px; }
+    .final p { opacity: .9; font-size: 14.5px; margin-bottom: 18px; }
+    .final .btn {
+      background: #fff; color: var(--violet);
+      box-shadow: 0 6px 20px rgba(0,0,0,.12);
+    }
+    .final .btn:hover { transform: translateY(-2px); }
+
+    footer {
+      padding: 24px 0 90px; text-align: center;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer .links { display: flex; gap: 16px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
+    footer .links a { color: #475569; font-weight: 500; }
+    footer .links a:hover { color: var(--violet); }
+
+    /* Mobile sticky */
+    .sticky {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      box-shadow: 0 -6px 24px rgba(124,58,237,.3);
+    }
+    .sticky a {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; max-width: 400px; margin: 0 auto;
+      background: #fff; color: var(--violet);
+      font-weight: 700; font-size: 15px; padding: 14px; border-radius: 999px;
+    }
+    @media (min-width: 720px) { .sticky { display: none; } body { padding-bottom: 0; } }
+    @media (max-width: 719px) { body { padding-bottom: 76px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="#home" class="logo">Live<span>ly</span></a>
+      <nav class="nav">
+        <a href="#how">Kaise Kaam Karta Hai</a>
+        <a href="#examples">Examples</a>
+        <a href="https://wa.me/918520006720" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Join Karo</a>
+      </nav>
+      <a href="https://wa.me/918520006720" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display:inline-flex">Join</a>
+    </div>
+  </header>
+
+  <!-- HERO – short -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="label">Live Streaming • Work From Home</div>
+      <h1>Ghar baithe <em>live</em> start karo</h1>
+      <p>Concept samjho, examples dekho, aur WhatsApp pe join karke shuruaat karo.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/918520006720" target="_blank" rel="noopener" class="btn btn-primary">Join Karo → WhatsApp</a>
+        <a href="#how" class="btn btn-ghost">Kaise Kaam Karta Hai</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONE combined block: concept + steps + examples links -->
+  <section class="block" id="how">
+    <div class="container">
+      <div class="block-card">
+        <h2>Kaise Kaam Karta Hai</h2>
+        <p class="sub">Ek baar concept samjho → 3 steps → examples dekho → join.</p>
+
+        <div class="concept-row">
+          <a class="concept-link" href="https://youtu.be/vOez2a_zDlY" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/vOez2a_zDlY/hqdefault.jpg" alt="Concept video" loading="lazy" />
+            <div class="play"><span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            </span></div>
+          </a>
+          <div class="concept-text">
+            <h3>Concept simple hai</h3>
+            <p>Smartphone se live jao, audience se baat karo, virtual gifts ke through support mil sakta hai. Income guaranteed nahi — consistency matter karti hai.</p>
+            <ul>
+              <li><strong>Start easy</strong> — camera setup zaroori nahi</li>
+              <li><strong>Direct connect</strong> — viewers se live interact</li>
+              <li><strong>Grow slowly</strong> — community time se banti hai</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">01</div>
+            <h3>Join Karo</h3>
+            <p>WhatsApp pe message karo, guidance milti hai.</p>
+          </div>
+          <div class="step">
+            <div class="num">02</div>
+            <h3>Live Jana Seekho</h3>
+            <p>Platform use karna aur audience se baat karna.</p>
+          </div>
+          <div class="step">
+            <div class="num">03</div>
+            <h3>Community Banao</h3>
+            <p>Regular live se presence aur opportunities.</p>
+          </div>
+        </div>
+
+        <!-- Examples as links only – no long sections -->
+        <div id="examples">
+          <p class="examples-title">Real examples (tap to open)</p>
+          <div class="examples">
+            <a class="ex-card" href="https://youtube.com/shorts/sba60sqy-Gs" target="_blank" rel="noopener">
+              <div class="ex-thumb">
+                <img src="https://i.ytimg.com/vi/sba60sqy-Gs/hqdefault.jpg" alt="Celebrity" loading="lazy" />
+                <div class="play"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></span></div>
+              </div>
+              <strong>Celebrity</strong>
+              <span>Live example</span>
+            </a>
+            <a class="ex-card" href="https://youtube.com/shorts/q8UOgIFfn94" target="_blank" rel="noopener">
+              <div class="ex-thumb">
+                <img src="https://i.ytimg.com/vi/q8UOgIFfn94/hqdefault.jpg" alt="Gift 1" loading="lazy" />
+                <div class="play"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></span></div>
+              </div>
+              <strong>Gift 1</strong>
+              <span>Viewer support</span>
+            </a>
+            <a class="ex-card" href="https://youtube.com/shorts/zZR0aeTXTcM" target="_blank" rel="noopener">
+              <div class="ex-thumb">
+                <img src="https://i.ytimg.com/vi/zZR0aeTXTcM/hqdefault.jpg" alt="Gift 2" loading="lazy" />
+                <div class="play"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></span></div>
+              </div>
+              <strong>Gift 2</strong>
+              <span>Viewer support</span>
+            </a>
+            <a class="ex-card" href="https://www.instagram.com/garima.parihar" target="_blank" rel="noopener">
+              <div class="ex-thumb" style="background:linear-gradient(135deg,#ede9fe,#fce7f3);display:flex;align-items:center;justify-content:center;">
+                <span style="font-size:28px;">👤</span>
+              </div>
+              <strong>Creators</strong>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="center-cta">
+          <a href="https://wa.me/918520006720" target="_blank" rel="noopener" class="btn btn-primary">Join Karo → WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA – one only -->
+  <div class="container">
+    <div class="final" id="join">
+      <h2>Ready ho? Abhi join karo</h2>
+      <p>WhatsApp pe message bhejo. Koi guaranteed income nahi — real guidance milti hai.</p>
+      <a href="https://wa.me/918520006720" target="_blank" rel="noopener" class="btn">WhatsApp pe Join Karo</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="links">
+        <a href="#how">Kaise Kaam Karta Hai</a>
+        <a href="#examples">Examples</a>
+        <a href="https://wa.me/918520006720" target="_blank" rel="noopener">Join</a>
+      </div>
+      <p>Lively independent informational platform hai. Earnings platform policies aur performance pe depend karti hain.</p>
+    </div>
+  </footer>
+
+  <div class="sticky">
+    <a href="https://wa.me/918520006720" target="_blank" rel="noopener">Join Karo → WhatsApp</a>
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
